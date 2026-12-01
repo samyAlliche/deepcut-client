@@ -5,6 +5,7 @@ export default interface Video {
   thumbnail: {
     url: string;
   };
+  channelTitle?: string;
   publishedAt: string;
 }
 export interface ApiResponse {

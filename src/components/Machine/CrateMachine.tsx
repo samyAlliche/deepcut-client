@@ -2,14 +2,14 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Counter from "@/components/Machine/Counter";
-import { Button } from "@/components/ui/button";
+import clsx from "clsx";
 
 const SLEEVE_COLORS = [
   "#2f5c2a",
   "#7a342c",
   "#d9d7cd",
   "#c9862b",
-  "#1e3f1b",
+  "#1a3818",
   "#b08d4f",
 ];
 
@@ -45,6 +45,8 @@ interface CrateMachineProps {
   isShuffling: boolean;
   /** number of results once they arrive, null when idle / reset */
   resultCount: number | null;
+  /** compact mode once results are displayed */
+  compact?: boolean;
   /** reports the sleeve colors of the popped picks, for result-card continuity */
   onPicked?: (colors: string[]) => void;
 }
@@ -54,6 +56,7 @@ export default function CrateMachine({
   onValueChange,
   isShuffling,
   resultCount,
+  compact = false,
   onPicked,
 }: CrateMachineProps) {
   const [picks, setPicks] = useState<Pick[]>([]);
@@ -62,13 +65,17 @@ export default function CrateMachine({
   const popTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // The counter is an HTML overlay (foreignObject breaks on iOS Safari),
-  // so it must scale with the SVG manually.
+  // so it scales with the SVG and also keeps − / + aligned dead-center with 03.
   const machineRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(compact ? 248 / 360 : 310 / 360);
   useEffect(() => {
     const el = machineRef.current;
     if (!el) return;
-    const observer = new ResizeObserver(() => setScale(el.clientWidth / 360));
+    const update = () => {
+      if (el.clientWidth > 0) setScale(el.clientWidth / 360);
+    };
+    update();
+    const observer = new ResizeObserver(update);
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -132,7 +139,7 @@ export default function CrateMachine({
     const mid = (n - 1) / 2;
     const block: Pick[] = Array.from({ length: n }, (_, k) => ({
       index: start + k,
-      pop: `${-(48 + Math.random() * 14)}px`,
+      pop: `${-(18 + Math.random() * 10)}px`,
       delay: `${Math.abs(k - mid) * 0.1}s`,
     }));
     const stopX = sleeveCenterX(start + mid) - 180;
@@ -157,37 +164,59 @@ export default function CrateMachine({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resultCount]);
 
+  // Odometer center sits 115 SVG units above the bottom edge of viewBox 0 56 360 378
+  const stepHalf = compact ? 19 : 22;
+  const stepMarginBottom = Math.max(0, Math.round(scale * 115) - stepHalf);
+
+  const stepClass = clsx(
+    "flex-none rounded-full bg-olive text-foreground font-black leading-none select-none cursor-pointer",
+    "inline-flex items-center justify-center",
+    "shadow-[0_3px_0_var(--color-olive-dark)] transition-all duration-120",
+    "hover:bg-olive-hover hover:translate-y-[1px] active:translate-y-[2px]",
+    "disabled:opacity-45 disabled:pointer-events-none",
+    compact ? "size-[38px] text-[20px]" : "size-[44px] text-[24px]"
+  );
+
   return (
-    <div className="flex w-full items-center justify-center gap-1 sm:gap-3">
-      <Button
-        className="bg-olive text-background rounded-full hover:bg-olive-dark active:bg-olive-dark disabled:bg-olive-dark disabled:opacity-100 size-12 sm:size-14 flex-none p-0"
+    <div className="flex w-full items-end justify-center gap-3 sm:gap-4">
+      <button
+        type="button"
+        className={stepClass}
+        style={{ marginBottom: stepMarginBottom }}
         onClick={() => onValueChange(value > 1 ? value - 1 : 1)}
         aria-label="Fewer picks"
         disabled={value <= 1 || isShuffling}
       >
-        <span className="text-3xl font-black select-none">−</span>
-      </Button>
+        −
+      </button>
 
-      <div ref={machineRef} className="relative w-full max-w-[370px] min-w-0">
+      <div
+        ref={machineRef}
+        className={clsx(
+          "relative min-w-0 flex-1 transition-[max-width] duration-300",
+          compact ? "max-w-[248px]" : "max-w-[310px]"
+        )}
+      >
         <svg
-          viewBox="0 60 360 380"
-          className="crate-machine w-full h-auto"
+          viewBox="0 56 360 378"
+          className="crate-machine block w-full h-auto"
           data-shuffling={isShuffling}
           role="img"
           aria-label="Crate machine: a selector arm sweeps a crate of records and pulls out your picks"
         >
           {/* gantry posts + rail */}
-          <rect x="50" y="92" width="8" height="164" rx="4" fill="var(--color-olive-dark)" />
-          <rect x="302" y="92" width="8" height="164" rx="4" fill="var(--color-olive-dark)" />
-          <rect x="54" y="92" width="252" height="8" rx="4" fill="var(--color-olive)" />
+          <rect x="48" y="88" width="9" height="168" rx="4.5" fill="var(--color-olive-dark)" />
+          <rect x="303" y="88" width="9" height="168" rx="4.5" fill="var(--color-olive-dark)" />
+          <rect x="52" y="88" width="256" height="9" rx="4.5" fill="var(--color-olive)" />
+          <rect x="56" y="90" width="248" height="2" rx="1" fill="var(--color-olive-hover)" opacity="0.55" />
 
           {/* carriage */}
-          <g transform="translate(180 96)">
+          <g transform="translate(180 93)">
             <g ref={carriageRef}>
-              <rect x="-15" y="-8" width="30" height="17" rx="4" fill="var(--color-foreground)" />
-              <circle cx="-8" cy="-10" r="3" fill="var(--color-olive-dark)" />
-              <circle cx="8" cy="-10" r="3" fill="var(--color-olive-dark)" />
-              <path d="M-6 9 L6 9 L0 22 Z" fill="#c9862b" />
+              <rect x="-17" y="-9" width="34" height="18" rx="4.5" fill="var(--color-foreground)" />
+              <circle cx="-9" cy="-11" r="3.2" fill="var(--color-olive-dark)" />
+              <circle cx="9" cy="-11" r="3.2" fill="var(--color-olive-dark)" />
+              <path d="M-6.5 9 L6.5 9 L0 23 Z" fill="#c9862b" />
             </g>
           </g>
 
@@ -209,8 +238,8 @@ export default function CrateMachine({
                   }
                 >
                   <g className="crate-peek">
-                    <circle cx={s.x + 5.5} cy={s.y + 6} r="8" fill="#171717" />
-                    <circle cx={s.x + 5.5} cy={s.y + 6} r="3" fill="#eeeeec" opacity="0.9" />
+                    <circle cx={s.x + 5.5} cy={s.y + 4} r="8.5" fill="#141413" />
+                    <circle cx={s.x + 5.5} cy={s.y + 4} r="3" fill={s.color} />
                   </g>
                   <g
                     className="crate-sleeve"
@@ -224,53 +253,55 @@ export default function CrateMachine({
           </g>
 
           {/* crate front */}
-          <rect x="58" y="252" width="244" height="152" rx="10" fill="var(--color-olive)" />
-          <rect x="58" y="252" width="244" height="14" rx="7" fill="var(--color-olive-dark)" />
+          <rect x="56" y="250" width="248" height="154" rx="11" fill="var(--color-olive)" />
+          <rect x="56" y="250" width="248" height="15" rx="7.5" fill="var(--color-olive-dark)" />
+          <rect x="64" y="266" width="232" height="2" rx="1" fill="var(--color-olive-hover)" opacity="0.4" />
 
-          {/* counter window (the Counter component is overlaid in HTML) */}
-          <rect x="140" y="300" width="80" height="42" rx="8" fill="var(--color-foreground)" />
+          {/* recessed counter bezel + crisp odometer window */}
+          <rect x="136" y="295" width="88" height="48" rx="10" fill="var(--color-olive-dark)" />
+          <rect x="140" y="300" width="80" height="38" rx="7" fill="var(--color-foreground)" />
 
           {/* slats */}
-          <rect x="72" y="360" width="216" height="8" rx="4" fill="var(--color-olive-dark)" />
-          <rect x="72" y="380" width="216" height="8" rx="4" fill="var(--color-olive-dark)" />
+          <rect x="72" y="358" width="216" height="8" rx="4" fill="var(--color-olive-dark)" />
+          <rect x="72" y="378" width="216" height="8" rx="4" fill="var(--color-olive-dark)" />
 
           {/* feet + ground shadow */}
-          <rect x="72" y="404" width="26" height="10" rx="3" fill="var(--color-olive-dark)" />
-          <rect x="262" y="404" width="26" height="10" rx="3" fill="var(--color-olive-dark)" />
-          <ellipse cx="180" cy="422" rx="130" ry="7" fill="#000000" opacity="0.22" />
+          <rect x="72" y="404" width="28" height="10" rx="3.5" fill="var(--color-olive-dark)" />
+          <rect x="260" y="404" width="28" height="10" rx="3.5" fill="var(--color-olive-dark)" />
+          <ellipse cx="180" cy="422" rx="134" ry="7.5" fill="#000000" opacity="0.28" />
         </svg>
 
-        {/* the app's rolling odometer, scaled to the machine width */}
+        {/* rolling Figtree odometer scaled to machine width */}
         <div
           className="pointer-events-none absolute left-1/2"
           style={{
-            top: `${((321 - 60) / 380) * 100}%`,
+            top: `${((319 - 56) / 378) * 100}%`,
             transform: `translate(-50%, -50%) scale(${scale})`,
           }}
         >
           <Counter
             value={value}
             places={[10, 1]}
-            fontSize={26}
+            fontSize={24}
             padding={2}
             gap={2}
             textColor="var(--color-background)"
             fontWeight={900}
-            gradientHeight={4}
-            gradientFrom="var(--color-foreground)"
-            gradientTo="transparent"
+            gradientHeight={0}
           />
         </div>
       </div>
 
-      <Button
-        className="bg-olive text-background rounded-full hover:bg-olive-dark active:bg-olive-dark disabled:bg-olive-dark disabled:opacity-100 size-12 sm:size-14 flex-none p-0"
+      <button
+        type="button"
+        className={stepClass}
+        style={{ marginBottom: stepMarginBottom }}
         onClick={() => onValueChange(value < 10 ? value + 1 : 10)}
         aria-label="More picks"
         disabled={value >= 10 || isShuffling}
       >
-        <span className="text-3xl font-black select-none">+</span>
-      </Button>
+        +
+      </button>
     </div>
   );
 }

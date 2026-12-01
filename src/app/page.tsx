@@ -45,13 +45,11 @@ export default async function Home() {
   const availableTags = await getTags();
 
   return (
-    <div className="font-sans container mx-auto px-6 sm:px-6 lg:px-8 pt-8 flex flex-col min-h-screen gap-2 sm:gap-10 ">
-      <header className="w-full mb-18">
-        <div className="flex w-full justify-start">
-          <Title />
-        </div>
+    <div className="font-sans w-full max-w-[1120px] mx-auto px-6 sm:px-10 pt-7 pb-6 flex flex-col min-h-screen">
+      <header className="w-full flex items-center justify-start">
+        <Title />
       </header>
-      <main className="w-full justify-center flex flex-col items-center flex-grow">
+      <main className="w-full flex flex-col items-center flex-1">
         <HomePageClient
           shuffleAction={shuffleAction}
           availableTags={availableTags}

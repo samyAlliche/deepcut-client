@@ -1,44 +1,54 @@
 import React from "react";
-import Image from "next/image";
-
-const socialLinks = [
-  {
-    name: "Instagram",
-    url: "https://www.instagram.com/twxntytwo_/",
-    icon: "/icons/socials/instagram.svg",
-  },
-  {
-    name: "Youtube",
-    url: "https://www.youtube.com/@twxntytwo",
-    icon: "/icons/socials/youtube.svg",
-  },
-  {
-    name: "Tiktok",
-    url: "https://www.tiktok.com/@twxntytwo_",
-    icon: "/icons/socials/tiktok.svg",
-  },
-  {
-    name: "X",
-    url: "https://x.com/twxntytwo_",
-    icon: "/icons/socials/x.svg",
-  },
-];
 
 const SocialLinks = () => {
   return (
-    <div className="flex items-center space-x-3 lg:space-x-5 xl:space-x-7 md:justify-self-end z-20 row-start-3 md:row-start-auto md:row-end-auto">
-      {socialLinks.map((link) => (
-        <a
-          key={link.name}
-          href={link.url}
-          aria-label={link.name}
-          target="_blank"
-          rel="noreferrer"
-          className="transition-colors duration-200 p-1 rounded-md"
-        >
-          <Image src={link.icon} alt={link.name} width={24} height={24} />
-        </a>
-      ))}
+    <div className="flex items-center gap-[18px]">
+      <a
+        href="https://www.instagram.com/twxntytwo_/"
+        aria-label="Instagram"
+        target="_blank"
+        rel="noreferrer"
+        className="text-subtle-foreground hover:text-foreground transition-all duration-150 hover:-translate-y-0.5"
+      >
+        <svg width="16" height="16" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true">
+          <path d="M15 2.7C19 2.7 19.5 2.72 21.06 2.79C22.52 2.85 23.31 3.1 23.84 3.3C24.54 3.57 25.04 3.9 25.56 4.42C26.09 4.95 26.41 5.45 26.68 6.15C26.89 6.67 27.13 7.47 27.2 8.93C27.27 10.51 27.29 10.99 27.29 14.99C27.29 19 27.27 19.47 27.2 21.05C27.13 22.51 26.89 23.3 26.68 23.83C26.41 24.53 26.09 25.03 25.56 25.55C25.04 26.08 24.54 26.4 23.84 26.67C23.31 26.88 22.52 27.12 21.06 27.19C19.48 27.26 19 27.28 15 27.28C10.99 27.28 10.52 27.26 8.94 27.19C7.48 27.12 6.69 26.88 6.16 26.67C5.46 26.4 4.96 26.07 4.44 25.55C3.91 25.03 3.59 24.53 3.32 23.83C3.11 23.3 2.87 22.51 2.8 21.05C2.73 19.46 2.71 18.99 2.71 14.99C2.71 10.98 2.73 10.51 2.8 8.93C2.87 7.46 3.11 6.67 3.32 6.15C3.59 5.45 3.91 4.95 4.44 4.42C4.96 3.9 5.46 3.57 6.16 3.3C6.69 3.1 7.48 2.85 8.94 2.79C10.52 2.72 10.99 2.7 15 2.7ZM15 0C10.93 0 10.42 0.02 8.82 0.09C7.22 0.16 6.13 0.42 5.18 0.79C4.19 1.17 3.35 1.68 2.52 2.52C1.68 3.35 1.17 4.19 0.79 5.17C0.42 6.13 0.16 7.22 0.09 8.81C0.02 10.42 0 10.93 0 15C0 19.07 0.02 19.58 0.09 21.18C0.16 22.78 0.42 23.87 0.79 24.82C1.17 25.81 1.68 26.65 2.52 27.48C3.35 28.31 4.19 28.83 5.17 29.21C6.13 29.58 7.22 29.84 8.81 29.91C10.41 29.98 10.92 29.99 14.99 29.99C19.07 29.99 19.58 29.98 21.18 29.91C22.77 29.84 23.87 29.58 24.81 29.21C25.8 28.83 26.64 28.31 27.47 27.48C28.3 26.65 28.82 25.81 29.2 24.83C29.57 23.87 29.82 22.78 29.89 21.19C29.96 19.59 29.98 19.08 29.98 15.01C29.98 10.93 29.96 10.42 29.89 8.82C29.82 7.23 29.57 6.13 29.2 5.19C28.83 4.19 28.32 3.35 27.48 2.52C26.65 1.69 25.81 1.17 24.83 0.79C23.87 0.42 22.78 0.16 21.19 0.09C19.58 0.02 19.07 0 15 0Z" />
+          <path d="M15 7.29C10.75 7.29 7.29 10.75 7.29 15C7.29 19.25 10.75 22.71 15 22.71C19.25 22.71 22.71 19.25 22.71 15C22.71 10.75 19.25 7.29 15 7.29ZM15 20C12.24 20 10 17.76 10 15C10 12.24 12.24 10 15 10C17.76 10 20 12.24 20 15C20 17.76 17.76 20 15 20Z" />
+          <circle cx="23.01" cy="6.99" r="1.8" />
+        </svg>
+      </a>
+      <a
+        href="https://www.youtube.com/@twxntytwo"
+        aria-label="YouTube"
+        target="_blank"
+        rel="noreferrer"
+        className="text-subtle-foreground hover:text-foreground transition-all duration-150 hover:-translate-y-0.5"
+      >
+        <svg width="16" height="16" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true">
+          <path d="M29.7 9C29.7 9 29.41 6.93 28.51 6.02C27.36 4.83 26.09 4.82 25.5 4.75C21.3 4.45 15 4.45 15 4.45C15 4.45 8.7 4.45 4.5 4.75C3.91 4.82 2.64 4.83 1.49 6.02C0.59 6.93 0.3 9 0.3 9C0.3 9 0 11.43 0 13.86V16.13C0 18.56 0.3 20.99 0.3 20.99C0.3 20.99 0.59 23.06 1.49 23.96C2.63 25.16 4.13 25.12 4.8 25.25C7.2 25.48 15 25.55 15 25.55C15 25.55 21.3 25.54 25.5 25.24C26.09 25.17 27.36 25.16 28.51 23.96C29.41 23.06 29.7 20.99 29.7 20.99C29.7 20.99 30 18.56 30 16.13V13.86C30 11.43 29.7 9 29.7 9ZM11.9 18.89V10.46L20 14.69L11.9 18.89Z" />
+        </svg>
+      </a>
+      <a
+        href="https://www.tiktok.com/@twxntytwo_"
+        aria-label="TikTok"
+        target="_blank"
+        rel="noreferrer"
+        className="text-subtle-foreground hover:text-foreground transition-all duration-150 hover:-translate-y-0.5"
+      >
+        <svg width="15" height="15" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true">
+          <path d="M21.34 0H16.28V20.43C16.28 22.87 14.34 24.87 11.92 24.87C9.5 24.87 7.56 22.87 7.56 20.43C7.56 18.04 9.46 16.09 11.79 16V10.87C6.65 10.96 2.5 15.17 2.5 20.43C2.5 25.74 6.73 30 11.96 30C17.19 30 21.43 25.7 21.43 20.43V9.96C23.33 11.35 25.66 12.17 28.13 12.22V7.09C24.32 6.96 21.34 3.83 21.34 0Z" />
+        </svg>
+      </a>
+      <a
+        href="https://x.com/twxntytwo_"
+        aria-label="X"
+        target="_blank"
+        rel="noreferrer"
+        className="text-subtle-foreground hover:text-foreground transition-all duration-150 hover:-translate-y-0.5"
+      >
+        <svg width="14" height="14" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true">
+          <path d="M22.91 2.38H27.12L17.91 12.91L28.75 27.24H20.26L13.62 18.55L6.01 27.24H1.79L11.65 15.98L1.25 2.38H9.95L15.96 10.32L22.91 2.38ZM21.43 24.71H23.76L8.68 4.77H6.17L21.43 24.71Z" />
+        </svg>
+      </a>
     </div>
   );
 };
